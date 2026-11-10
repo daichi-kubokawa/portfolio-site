@@ -93,7 +93,7 @@ export default function Header() {
             </Link>
 
             <a
-              href="mailto:contact@daichikubokawa.com"
+              href="mailto:kubokawa.info@gmail.com"
               className={`fontEn ${styles.link}`}
             >
               CONTACT
@@ -171,7 +171,7 @@ export default function Header() {
                 </Link>
 
                 <a
-                  href="mailto:contact@daichikubokawa.com"
+                  href="mailto:kubokawa.info@gmail.com"
                   className={`fontEn ${styles.modalLink}`}
                   onClick={handleClose}
                 >

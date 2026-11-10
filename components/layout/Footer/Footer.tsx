@@ -15,7 +15,7 @@ export default function Footer() {
           </Link>
 
           <a
-            href="mailto:contact@daichikubokawa.com"
+            href="mailto:kubokawa.info@gmail.com"
             className={`fontEn ${styles.link}`}
           >
             CONTACT

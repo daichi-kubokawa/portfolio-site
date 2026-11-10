@@ -17,7 +17,7 @@ export default function LinksPage() {
               </span>
             </Link>
 
-            <a href="mailto:contact@daichikubokawa.com" className={styles.card}>
+            <a href="mailto:kubokawa.info@gmail.com" className={styles.card}>
               <div className={styles.cardBody}>
                 <h2 className={`fontEn ${styles.cardTitle}`}>Contact</h2>
                 <p className={styles.cardNote}>お問い合わせ</p>
