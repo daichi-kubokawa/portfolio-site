@@ -8,10 +8,7 @@ export default function AboutPreview() {
       <div className="container">
         <FadeInOnScroll>
           <div className={styles.inner}>
-            <div className={styles.headingArea}>
-              <p className={`uppercaseLabel ${styles.eyebrow}`}>About</p>
-              <h2 className={styles.title}>私について</h2>
-            </div>
+            <h2 className="homeSectionHeading">私について</h2>
 
             <div className={styles.content}>
               <div className={styles.textGroup}>

@@ -7,7 +7,6 @@ import WorkContent from "@/components/sections/WorkDetail/WorkContent/WorkConten
 import WorkNavigation from "@/components/sections/WorkDetail/WorkNavigation/WorkNavigation";
 import WorkSummary from "@/components/sections/WorkDetail/WorkSummary/WorkSummary";
 import FadeInOnScroll from "@/components/FadeInOnScroll";
-import BackToTopButton from "@/components/BackToTopButton";
 
 type Props = {
   params: Promise<{
@@ -76,8 +75,6 @@ export default async function WorkDetailPage({ params }: Props) {
           <WorkNavigation prevWork={prevWork} nextWork={nextWork} />
         </FadeInOnScroll>
       </div>
-
-      <BackToTopButton />
     </main>
   );
 }

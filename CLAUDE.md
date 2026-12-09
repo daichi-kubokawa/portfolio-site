@@ -14,7 +14,7 @@ There are no tests in this project.
 
 ## Architecture
 
-Next.js 16 App Router portfolio site for UI/UX designer Daichi Kubokawa. React 19, TypeScript, Tailwind CSS v4, Framer Motion.
+Next.js 16 App Router portfolio site for UI/UX designer Daichi Kubokawa. React 19, TypeScript, CSS Modules, Framer Motion.
 
 ### Pages
 
@@ -54,12 +54,12 @@ Global CSS is imported in `app/globals.css` in this order:
 
 1. `styles/tokens.css` — CSS custom properties (colors, spacing, typography, breakpoints)
 2. `styles/base.css` — element resets and defaults
-3. `styles/layout.css` — `.container` and `.containerHeader` utility classes
+3. `styles/layout.css` — shared `.container` utility class
 4. `styles/utilities.css` — shared utility classes (e.g., `fontEn`, `fontSans`)
 
-Components use CSS Modules for scoped styles. Design tokens from `tokens.css` are used via `var(--token-name)` throughout. Tailwind is configured but design system is primarily token-based.
+Components use CSS Modules for scoped styles and reference design tokens from `tokens.css` via `var(--token-name)`.
 
-Breakpoints: `≤1023px` tablet, `≤767px` mobile.
+Responsive widths: desktop starts at 1024px, tablet starts at 768px, and mobile is below 768px. Shared heading sizes, horizontal gutters, and page top spacing are defined in `styles/tokens.css`.
 
 ### Page transitions
 
@@ -70,4 +70,4 @@ Breakpoints: `≤1023px` tablet, `≤767px` mobile.
 Fonts are loaded in `app/fonts.ts` via `next/font/google` and applied as CSS variables:
 - `--font-sans` → Noto Sans JP (Japanese body text)
 - `--font-en` → Inter (English/numeric text)
-- Material Symbols Outlined is loaded via a `<link>` in the root layout and used as icon font with class `material-symbols-outlined`
+- UI icons are inline SVGs rendered by `components/Icon.tsx`

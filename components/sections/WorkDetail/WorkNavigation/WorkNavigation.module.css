@@ -18,20 +18,10 @@
   text-decoration: none;
 }
 
-.prevLink {
-  justify-self: start;
-}
-
 .nextLink {
   justify-self: end;
   align-items: flex-end;
   text-align: right;
-}
-
-.navDirection {
-  font-size: var(--font-size-sm);
-  letter-spacing: 0.12em;
-  color: var(--color-text-label);
 }
 
 .navTitle {
@@ -49,12 +39,6 @@
   color: var(--color-text);
 }
 
-.navIcon {
-  font-size: 1.1em;
-  line-height: 1;
-  letter-spacing: 0;
-}
-
 @media (hover: hover) {
   .navLink:hover .navDirection,
   .navLink:hover .navTitle {
@@ -62,19 +46,14 @@
   }
 }
 
-@media (max-width: 767px) {
+@media (width < 768px) {
   .workNavigation {
     grid-template-columns: 1fr;
     gap: var(--space-lg);
     text-align: center;
   }
 
-  .navLink {
-    justify-self: center;
-    align-items: center;
-    text-align: center;
-  }
-
+  .navLink,
   .nextLink {
     justify-self: center;
     align-items: center;

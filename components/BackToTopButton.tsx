@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Icon from "@/components/Icon";
 import styles from "./BackToTopButton.module.css";
 
 export default function BackToTopButton() {
@@ -33,7 +34,7 @@ export default function BackToTopButton() {
       onClick={handleClick}
       aria-label="ページ上部へ戻る"
     >
-      <span className={`material-symbols-outlined ${styles.icon}`}>north</span>
+      <Icon name="arrowUp" size={22} className={styles.icon} />
     </button>
   );
 }

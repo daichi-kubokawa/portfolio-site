@@ -3,7 +3,6 @@ import styles from "./page.module.css";
 import AboutHero from "@/components/sections/About/AboutHero/AboutHero";
 import Strength from "@/components/sections/About/Strength/Strength";
 import Skills from "@/components/sections/About/Skills/Skills";
-import LearningCertificates from "@/components/sections/About/Learning/LearningCertificates";
 import ViewWorks from "@/components/sections/About/ViewWorks/ViewWorks";
 import FadeInOnScroll from "@/components/FadeInOnScroll";
 
@@ -16,25 +15,25 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <main className={styles.root}>
-      <FadeInOnScroll>
-        <AboutHero />
-      </FadeInOnScroll>
+      <div className={styles.profile}>
+        <FadeInOnScroll>
+          <AboutHero />
+        </FadeInOnScroll>
+      </div>
 
-      <FadeInOnScroll>
-        <Strength />
-      </FadeInOnScroll>
+      <div className={styles.details}>
+        <FadeInOnScroll>
+          <Strength />
+        </FadeInOnScroll>
 
-      <FadeInOnScroll>
-        <Skills />
-      </FadeInOnScroll>
+        <FadeInOnScroll>
+          <Skills />
+        </FadeInOnScroll>
 
-      <FadeInOnScroll>
-        <LearningCertificates />
-      </FadeInOnScroll>
-
-      <FadeInOnScroll>
-        <ViewWorks />
-      </FadeInOnScroll>
+        <FadeInOnScroll>
+          <ViewWorks />
+        </FadeInOnScroll>
+      </div>
     </main>
   );
 }

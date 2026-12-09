@@ -1,31 +1,5 @@
 .container {
   width: min(var(--container-width), 100%);
-  padding-inline: var(--space-xl);
+  padding-inline: var(--page-gutter);
   margin-inline: auto;
-}
-
-.containerHeader {
-  width: 100%;
-  padding-inline: var(--space-md);
-  margin-inline: auto;
-}
-
-@media (max-width: 1023px) {
-  .container {
-    padding-inline: var(--space-lg);
-  }
-
-  .containerHeader {
-    padding-inline: var(--space-md);
-  }
-}
-
-@media (max-width: 767px) {
-  .container {
-    padding-inline: var(--space-sm);
-  }
-
-  .containerHeader {
-    padding-inline: var(--space-sm);
-  }
 }

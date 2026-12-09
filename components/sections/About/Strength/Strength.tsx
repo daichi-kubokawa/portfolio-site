@@ -5,16 +5,16 @@ import styles from "./Strength.module.css";
 
 const strengths = [
   {
-    title: "課題を構造化する",
-    text: "要望や事象をそのまま受け取るのではなく、背景・目的・制約・影響範囲を整理し、何を解くべきかを明確にします。仕様や業務フローを読み解いてきた経験を活かし、表面的な問題だけでなく、その裏にある認識ずれや判断の難しさまで捉えることを大切にしています。",
+    title: "使う人が困る場面を見つける",
+    text: "ヒアリングで聞いた困りごとを、実際の作業の流れに沿って整理します。請求書発行アプリの制作では、前の工程が終わったか分からず、次の担当者が作業を始める判断に迷う場面に着目しました。そこから、工程ごとの進み具合を確認できることを設計の優先事項にしました。",
   },
   {
-    title: "関係者の認識を揃える",
-    text: "立場によって異なる情報や前提を整理し、関係者が同じ理解で判断できる状態をつくります。仕様書や説明資料の作成、レビュー、品質検証を通じて培った経験を活かし、曖昧な内容を具体化しながら、次の意思決定につなげることを意識しています。",
+    title: "仕様を整理し、認識を揃える",
+    text: "現行の仕様と新しい要件を照らし合わせ、引き継ぐ動作と変更する点を文書にまとめます。プリンターシステムの刷新では、現行画面をもとに次期画面の仕様を整理しました。判断が必要な点は背景と選択肢を添えて示し、関係者が同じ前提でレビューできるようにします。",
   },
   {
-    title: "仮説を形にして検証する",
-    text: "課題設定から仮説を立て、情報整理やUI/UX設計、プロトタイピングなどを通じて、早い段階で具体的な形にします。生成AIも活用しながら検証可能な状態まで落とし込み、フィードバックをもとに改善を重ねることで、考えるだけで終わらせず次の判断につなげます。",
+    title: "試作して、使いにくさを改善する",
+    text: "操作できる試作品をつくり、ユーザーテストでは何を確かめたいかを決めてから、実際の利用場面に近い課題を用意します。請求書発行アプリでは、自分が担当する案件を見分けづらいことや、コメント入力が負担になることが分かり、画面の表示や入力方法を見直しました。",
   },
 ];
 
@@ -30,52 +30,41 @@ export default function Strength() {
   };
 
   return (
-    <section className={styles.root}>
-      <div className="container">
-        <div className={styles.inner}>
-          <div className={styles.headingArea}>
-            <p className={`uppercaseLabel ${styles.eyebrow}`}>Strength</p>
-            <h2 className={styles.title}>強み</h2>
-          </div>
+    <section>
+      <h2 className={styles.title}>強み</h2>
 
-          <div className={styles.list}>
-            {strengths.map((strength, index) => {
-              const isOpen = openItems[index];
+      <div className={styles.list}>
+        {strengths.map((strength, index) => {
+          const isOpen = openItems[index];
 
-              return (
-                <article key={strength.title} className={styles.item}>
-                  <button
-                    type="button"
-                    className={styles.cardButton}
-                    onClick={() => handleToggle(index)}
-                    aria-expanded={isOpen}
-                  >
-                    <div className={styles.cardHeader}>
-                      <h3 className={styles.itemTitle}>{strength.title}</h3>
-
-                      <span
-                        className={`${styles.icon} ${
-                          isOpen ? styles.iconOpen : ""
-                        }`}
-                        aria-hidden="true"
-                      />
-                    </div>
-
-                    <div
-                      className={`${styles.content} ${
-                        isOpen ? styles.contentOpen : ""
-                      }`}
-                    >
-                      <div className={styles.contentInner}>
-                        <p className={styles.text}>{strength.text}</p>
-                      </div>
-                    </div>
-                  </button>
-                </article>
-              );
-            })}
-          </div>
-        </div>
+          return (
+            <article key={strength.title} className={styles.item}>
+              <h3 className={styles.itemTitle}>
+                <button
+                  type="button"
+                  className={styles.toggle}
+                  onClick={() => handleToggle(index)}
+                  aria-expanded={isOpen}
+                  aria-controls={`strength-detail-${index}`}
+                >
+                  {strength.title}
+                  <span className={styles.icon} aria-hidden="true">
+                    {isOpen ? "−" : "+"}
+                  </span>
+                </button>
+              </h3>
+              <div
+                id={`strength-detail-${index}`}
+                className={styles.panel}
+                aria-hidden={!isOpen}
+              >
+                <div className={styles.clip}>
+                  <p className={styles.text}>{strength.text}</p>
+                </div>
+              </div>
+            </article>
+          );
+        })}
       </div>
     </section>
   );

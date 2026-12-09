@@ -1,5 +1,5 @@
 .root {
-  padding-top: 160px;
+  padding-top: var(--page-top-space);
   padding-bottom: var(--space-2xl);
 }
 

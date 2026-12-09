@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import Icon from "@/components/Icon";
 
 import styles from "./HeroBird.module.css";
 
@@ -80,7 +81,6 @@ const TABLET_POSITIONS: readonly BirdPosition[] = [
   { x: 92, y: 70 },
 
   { x: 18, y: 88 },
-  { x: 50, y: 92 },
   { x: 82, y: 88 },
 ];
 
@@ -97,7 +97,6 @@ const MOBILE_POSITIONS: readonly BirdPosition[] = [
   { x: 93, y: 70 },
 
   { x: 14, y: 87 },
-  { x: 50, y: 91 },
   { x: 86, y: 87 },
 ];
 
@@ -178,19 +177,19 @@ function getRespawnDelay(): number {
   );
 }
 
-export default function HeroBird() {
+export default function HeroBird({
+  initialAppearanceDelay,
+}: {
+  initialAppearanceDelay: number;
+}) {
   const [status, setStatus] = useState<BirdStatus>("hidden");
+  const [hasAppeared, setHasAppeared] = useState(false);
   const [position, setPosition] = useState<BirdPosition>(INITIAL_POSITION);
   const [flight, setFlight] = useState<BirdFlight>(INITIAL_FLIGHT);
 
   const positionRef = useRef<BirdPosition>(INITIAL_POSITION);
   const shouldRespawnRef = useRef(false);
 
-  /**
-   * 初回表示。
-   * requestAnimationFrame内で更新し、
-   * Effect本体で同期的にsetStateしない。
-   */
   useEffect(() => {
     const timerId = window.setTimeout(() => {
       const initialPosition = getRandomPosition();
@@ -198,12 +197,13 @@ export default function HeroBird() {
       positionRef.current = initialPosition;
       setPosition(initialPosition);
       setStatus("appearing");
-    }, 1500);
+      setHasAppeared(true);
+    }, initialAppearanceDelay);
 
     return () => {
       window.clearTimeout(timerId);
     };
-  }, []);
+  }, [initialAppearanceDelay]);
 
   /**
    * 鳥の状態遷移を管理する。
@@ -293,25 +293,37 @@ export default function HeroBird() {
   };
 
   return (
-    <button
-      type="button"
-      className={`${styles.iconButton} ${STATUS_CLASS_NAMES[status]}`}
-      style={birdStyle}
-      onClick={handleIconClick}
-      aria-label="鳥のアイコンを飛ばす"
-      tabIndex={status === "idle" ? 0 : -1}
-    >
-      <span className={styles.iconFrame}>
-        <Image
-          src="/icon.png"
-          alt=""
-          width={120}
-          height={120}
-          className={styles.icon}
-          priority
-          draggable={false}
-        />
+    <>
+      <span
+        aria-hidden="true"
+        className={
+          hasAppeared
+            ? `${styles.scrollCue} ${styles.scrollCueVisible}`
+            : styles.scrollCue
+        }
+      >
+        <Icon name="arrowDown" className={styles.scrollCueIcon} />
       </span>
-    </button>
+      <button
+        type="button"
+        className={`${styles.iconButton} ${STATUS_CLASS_NAMES[status]}`}
+        style={birdStyle}
+        onClick={handleIconClick}
+        aria-label="鳥のアイコンを飛ばす"
+        tabIndex={status === "idle" ? 0 : -1}
+      >
+        <span className={styles.iconFrame}>
+          <Image
+            src="/icon.png"
+            alt=""
+            width={120}
+            height={120}
+            className={styles.icon}
+            priority
+            draggable={false}
+          />
+        </span>
+      </button>
+    </>
   );
 }

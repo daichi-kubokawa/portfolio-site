@@ -1,4 +1,3 @@
-import Link from "next/link";
 import styles from "./Footer.module.css";
 
 export default function Footer() {
@@ -6,14 +5,6 @@ export default function Footer() {
     <footer className={styles.root}>
       <div className={`container ${styles.inner}`}>
         <nav className={styles.nav} aria-label="Footer navigation">
-          <Link href="/#works" className={`fontEn ${styles.link}`}>
-            WORKS
-          </Link>
-
-          <Link href="/about" className={`fontEn ${styles.link}`}>
-            ABOUT
-          </Link>
-
           <a
             href="mailto:kubokawa.info@gmail.com"
             className={`fontEn ${styles.link}`}
@@ -26,11 +17,11 @@ export default function Footer() {
             rel="noopener noreferrer"
             className={`fontEn ${styles.link}`}
           >
-            GITHUB
+            GitHub
           </a>
         </nav>
         <p className={`fontEn ${styles.copy}`}>
-          &copy; {new Date().getFullYear()} DAICHI KUBOKAWA
+          &copy; {new Date().getFullYear()} Daichi Kubokawa
         </p>
       </div>
     </footer>

@@ -3,23 +3,16 @@ import styles from "./ViewWorks.module.css";
 
 export default function ViewWorks() {
   return (
-    <section className={styles.root}>
-      <div className="container">
-        <div className={styles.inner}>
-          <div className={styles.heading}>
-            <p className={`uppercaseLabel ${styles.eyebrow}`}>Works</p>
-            <h2 className={styles.title}>制作事例</h2>
-          </div>
+    <section>
+      <h2 className={styles.title}>制作事例</h2>
 
-          <p className={styles.text}>
-            業務課題やユーザー課題を起点に、課題整理・仮説設計・要件整理から、UI/UX設計やプロトタイピングまで取り組んだ事例を掲載しています。アウトプットだけでなく、どのように課題を捉え、判断し、検証したかというプロセスもまとめています。
-          </p>
+      <p className={styles.text}>
+        請求書発行の進行管理や展示会案件の支援など、業務の課題に取り組んだ制作事例をまとめています。課題をどう捉え、ユーザーテストで得た気づきを設計にどう反映したかを紹介します。
+      </p>
 
-          <Link href="/#works" className={styles.button}>
-            制作事例を見る
-          </Link>
-        </div>
-      </div>
+      <Link href="/#works" className={styles.button}>
+        制作事例を見る
+      </Link>
     </section>
   );
 }

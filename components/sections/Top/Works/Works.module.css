@@ -1,43 +1,18 @@
 .root {
   position: relative;
   overflow: hidden;
-  /* margin-top: var(--space-2xl); */
-  padding: 40px 0px 120px;
-  background-color: #f4d57050;
+  padding-block: var(--space-xl);
+  background-color: var(--color-bg-works);
 }
+
 .heading {
-  padding-top: var(--space-lg);
-  display: grid;
-  grid-template-columns: 0.95fr 1.05fr;
-  gap: var(--space-xl);
-  align-items: start;
   margin-bottom: var(--space-lg);
-}
-
-.headingLeft {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2xs);
-}
-
-.eyebrow {
-  font-size: var(--font-size-sm);
-  font-weight: bold;
-  color: var(--color-text);
-}
-
-.title {
-  font-size: var(--font-size-h2-pc);
-  line-height: 1.08;
-  letter-spacing: 0.01em;
 }
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: var(--space-lg) var(--space-lg);
-  padding-left: var(--space-lg);
-  padding-right: var(--space-lg);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-lg);
 }
 
 .item {
@@ -47,12 +22,8 @@
     box-shadow 0.22s ease;
 }
 
-.offsetA {
-  margin-top: 0;
-}
-
 .offsetB {
-  margin-top: 2.5rem; /* 40px */
+  margin-top: var(--space-lg);
 }
 
 .imageWrap {
@@ -92,7 +63,7 @@
 
 .itemTitle {
   margin-top: var(--space-md);
-  font-size: var(--font-size-h3-pc);
+  font-size: var(--font-size-h3);
   line-height: 1.2;
   letter-spacing: 0.01em;
 }
@@ -119,51 +90,21 @@
   }
 }
 
-@media (max-width: 1023px) {
-  .heading {
-    grid-template-columns: 1fr;
-    gap: var(--space-lg);
-  }
-
-  .title {
-    font-size: var(--font-size-h2-tab);
-  }
-
-  .itemTitle {
-    font-size: var(--font-size-h3-tab);
-  }
-
+@media (width < 1024px) {
   .grid {
-    column-gap: 24px;
-    row-gap: 56px;
-    padding-left: var(--space-md);
-    padding-right: var(--space-md);
+    gap: var(--space-md);
   }
   .meta {
     padding: var(--space-xs) var(--space-sm);
   }
   .offsetB {
-    margin-top: var(--space-md); /* 24px */
+    margin-top: 0;
   }
 }
 
-@media (max-width: 767px) {
-  .title {
-    font-size: var(--font-size-h2-sp);
-  }
-
-  .itemTitle {
-    font-size: var(--font-size-h3-sp);
-  }
-
+@media (width < 768px) {
   .grid {
-    padding-left: 0;
-    padding-right: 0;
     grid-template-columns: 1fr;
-  }
-
-  .offsetB {
-    margin-top: 0;
   }
 
   .imageWrap {

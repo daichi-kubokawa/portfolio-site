@@ -1,91 +1,58 @@
+import { Fragment } from "react";
 import styles from "./Skills.module.css";
+
+const interviewSkill = "インタビュー・\nユーザーテスト";
 
 const skillGroups = [
   {
-    label: "Product / Planning",
-    items: [
-      "課題定義",
-      "要件整理",
-      "仮説設計",
-      "業務フロー整理",
-      "仕様整理",
-      "ユーザーフロー",
-      "競合分析",
-      "カスタマージャーニーマップ",
-    ],
+    title: "課題整理・要件定義",
+    skills: ["課題定義", "要件・\n仕様整理", "業務フロー\n整理", "仮説設計"],
   },
   {
-    label: "UX / Design",
-    items: [
-      "UI設計",
-      "UX設計",
+    title: "UI/UXデザイン",
+    skills: [
       "情報設計",
-      "ワイヤーフレーム",
-      "プロトタイピング",
-      "ユーザーインタビュー",
+      "UI設計",
+      "プロト\nタイピング",
+      interviewSkill,
     ],
   },
   {
-    label: "Engineering / Quality",
-    items: [
-      "要件定義",
-      "基本設計",
-      "仕様書作成",
-      "テスト設計",
-      "品質保証",
-      "不具合分析",
-      "テスト自動化",
-      "検証環境構築",
-      "業務改善",
-    ],
-  },
-  {
-    label: "Technology / Tools",
-    items: [
-      "AWS",
-      "Azure",
-      "HTML",
-      "CSS",
-      "JavaScript",
-      "Figma",
-      "FigJam",
-      "Figma Make",
-      "Miro",
-      "GitHub",
-      "VS Code",
-      "Claude Code",
-      "Gemini",
-      "NotebookLM",
-    ],
+    title: "開発・品質保証",
+    skills: ["基本設計", "テスト設計", "不具合分析", "テスト自動化"],
   },
 ];
 
 export default function Skills() {
   return (
-    <section className={styles.root}>
-      <div className="container">
-        <div className={styles.inner}>
-          <div className={styles.headingArea}>
-            <p className={`uppercaseLabel ${styles.eyebrow}`}>Skills</p>
-            <h2 className={styles.title}>スキル</h2>
-          </div>
+    <section>
+      <h2 className={styles.title}>スキル</h2>
 
-          <div className={styles.groups}>
-            {skillGroups.map((group) => (
-              <section key={group.label} className={styles.group}>
-                <p className={styles.groupLabel}>{group.label}</p>
-
-                <ul className={styles.list}>
-                  {group.items.map((skill) => (
-                    <li key={skill} className={styles.tag}>
-                      {skill}
-                    </li>
+      <div className={styles.groups}>
+        {skillGroups.map(({ title, skills }) => (
+          <section key={title}>
+            <h3 className={styles.groupTitle}>{title}</h3>
+            <ul className={styles.list} role="list">
+              {skills.map((skill) => (
+                <li
+                  key={skill}
+                  className={
+                    skill === interviewSkill
+                      ? `${styles.tag} ${styles.longLabel}`
+                      : styles.tag
+                  }
+                >
+                  {skill.split("\n").map((part, index) => (
+                    <Fragment key={part}>
+                      {index > 0 && <wbr />}
+                      {part}
+                    </Fragment>
                   ))}
-                </ul>
-              </section>
-            ))}
-          </div>
-        </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
       </div>
     </section>
   );

@@ -1,27 +1,12 @@
 .root {
+  --hero-bottom-space: 8rem;
+
   position: relative;
   display: flex;
   align-items: center;
-  padding-top: 180px;
-  padding-bottom: 120px;
+  padding-top: var(--page-top-space);
+  padding-bottom: var(--hero-bottom-space);
   overflow: clip;
-}
-
-/* =========================
-   Bird
-========================= */
-
-.birdArea {
-  position: absolute;
-  inset: 80px 0 0;
-
-  z-index: 1;
-
-  pointer-events: none;
-}
-
-.birdArea > * {
-  pointer-events: auto;
 }
 
 /* =========================
@@ -105,13 +90,11 @@
   font-size: var(--font-size-sm);
   font-weight: bold;
 
-  color: var(--color-text);
-
   opacity: 0;
 
   transform: translateY(8px);
 
-  animation: eyebrowReveal 0.75s cubic-bezier(0.16, 1, 0.3, 1)
+  animation: eyebrowReveal var(--eyebrow-duration) cubic-bezier(0.16, 1, 0.3, 1)
     var(--eyebrow-delay) both;
 }
 
@@ -155,14 +138,13 @@
    Tablet
 ========================= */
 
-@media (max-width: 1023px) {
+@media (width < 1024px) {
   .root {
-    padding-top: 170px;
-    padding-bottom: 100px;
+    --hero-bottom-space: 7.25rem;
   }
 
   .title {
-    font-size: var(--font-size-h1-tab);
+    font-size: var(--font-size-h1);
   }
 }
 
@@ -170,18 +152,13 @@
    Mobile
 ========================= */
 
-@media (max-width: 767px) {
+@media (width < 768px) {
   .root {
-    padding-top: 140px;
-    padding-bottom: 80px;
+    --hero-bottom-space: 6.5rem;
   }
 
   .title {
-    font-size: var(--font-size-h1-sp);
-  }
-
-  .birdArea {
-    inset: 60px 0 0;
+    font-size: clamp(2.25rem, 12vw, var(--font-size-h1));
   }
 }
 

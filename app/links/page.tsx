@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Icon from "@/components/Icon";
 import styles from "./page.module.css";
 
 export default function LinksPage() {
@@ -12,9 +13,7 @@ export default function LinksPage() {
                 <h2 className={`fontEn ${styles.cardTitle}`}>Portfolio</h2>
                 <p className={styles.cardNote}>ポートフォリオ</p>
               </div>
-              <span className={`material-symbols-outlined ${styles.icon}`}>
-                east
-              </span>
+              <Icon name="arrowRight" className={styles.icon} />
             </Link>
 
             <a href="mailto:kubokawa.info@gmail.com" className={styles.card}>
@@ -22,9 +21,7 @@ export default function LinksPage() {
                 <h2 className={`fontEn ${styles.cardTitle}`}>Contact</h2>
                 <p className={styles.cardNote}>お問い合わせ</p>
               </div>
-              <span className={`material-symbols-outlined ${styles.icon}`}>
-                east
-              </span>
+              <Icon name="arrowRight" className={styles.icon} />
             </a>
           </div>
         </div>

@@ -4,10 +4,21 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
+import Icon from "@/components/Icon";
 import styles from "./Header.module.css";
+
+const navigationLinks = [
+  { label: "WORKS", href: "/#works" },
+  { label: "ABOUT", href: "/about" },
+  { label: "CONTACT", href: "mailto:kubokawa.info@gmail.com" },
+] as const;
+
+const scrollThreshold = 8;
+const topVisibleDistance = 64;
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
+  const [isHidden, setIsHidden] = useState(false);
   const pathname = usePathname();
 
   const handleOpen = () => setIsOpen(true);
@@ -63,10 +74,75 @@ export default function Header() {
     };
   }, [isOpen]);
 
+  useEffect(() => {
+    if (isOpen) return;
+
+    const getScrollPosition = () => {
+      const maxScroll =
+        document.documentElement.scrollHeight - window.innerHeight;
+      return Math.max(0, Math.min(window.scrollY, maxScroll));
+    };
+
+    let lastScrollPosition = getScrollPosition();
+    const resetFrame = window.requestAnimationFrame(() => {
+      lastScrollPosition = getScrollPosition();
+      setIsHidden(false);
+    });
+
+    const handleScroll = () => {
+      const position = getScrollPosition();
+      const distance = position - lastScrollPosition;
+
+      if (position <= topVisibleDistance) {
+        setIsHidden(false);
+      } else if (Math.abs(distance) < scrollThreshold) {
+        return;
+      } else {
+        setIsHidden(distance > 0);
+      }
+
+      lastScrollPosition = position;
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => {
+      window.cancelAnimationFrame(resetFrame);
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, [isOpen, pathname]);
+
+  const renderNavigationLinks = (linkClassName: string) =>
+    navigationLinks.map(({ label, href }) => {
+      const className = `fontEn ${linkClassName}`;
+
+      if (href.startsWith("mailto:")) {
+        return (
+          <a key={href} href={href} className={className} onClick={handleClose}>
+            {label}
+          </a>
+        );
+      }
+
+      return (
+        <Link
+          key={href}
+          href={href}
+          className={className}
+          onClick={href === "/#works" ? handleWorksClick : handleClose}
+        >
+          {label}
+        </Link>
+      );
+    });
+
   return (
     <>
-      <header className={styles.root}>
-        <div className={`containerHeader ${styles.inner}`}>
+      <header
+        className={
+          isHidden && !isOpen ? `${styles.root} ${styles.hidden}` : styles.root
+        }
+      >
+        <div className={`container ${styles.inner}`}>
           <Link
             href="/"
             className={`fontEn ${styles.logo}`}
@@ -76,28 +152,7 @@ export default function Header() {
           </Link>
 
           <nav className={styles.nav} aria-label="Global navigation">
-            <Link
-              href="/#works"
-              className={`fontEn ${styles.link}`}
-              onClick={handleWorksClick}
-            >
-              WORKS
-            </Link>
-
-            <Link
-              href="/about"
-              className={`fontEn ${styles.link}`}
-              onClick={handleClose}
-            >
-              ABOUT
-            </Link>
-
-            <a
-              href="mailto:kubokawa.info@gmail.com"
-              className={`fontEn ${styles.link}`}
-            >
-              CONTACT
-            </a>
+            {renderNavigationLinks(styles.link)}
           </nav>
 
           <button
@@ -108,7 +163,7 @@ export default function Header() {
             aria-expanded={isOpen}
             aria-controls="global-menu"
           >
-            <span className="material-symbols-outlined">menu</span>
+            <Icon name="menu" size={28} />
           </button>
         </div>
       </header>
@@ -124,27 +179,29 @@ export default function Header() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.16, ease: "easeOut" }}
           >
-            <div className={`containerHeader ${styles.overlayHeader}`}>
-              <Link
-                href="/"
-                className={`fontEn ${styles.overlayLogo}`}
-                onClick={handleLogoClick}
-              >
-                DAICHI KUBOKAWA
-              </Link>
+            <div className={styles.overlayHeader}>
+              <div className={`container ${styles.inner}`}>
+                <Link
+                  href="/"
+                  className={`fontEn ${styles.overlayLogo}`}
+                  onClick={handleLogoClick}
+                >
+                  DAICHI KUBOKAWA
+                </Link>
 
-              <button
-                type="button"
-                className={styles.closeButton}
-                onClick={handleClose}
-                aria-label="Close menu"
-              >
-                <span className="material-symbols-outlined">close</span>
-              </button>
+                <button
+                  type="button"
+                  className={styles.closeButton}
+                  onClick={handleClose}
+                  aria-label="Close menu"
+                >
+                  <Icon name="close" size={28} />
+                </button>
+              </div>
             </div>
 
             <motion.div
-              className={`containerHeader ${styles.overlayInner}`}
+              className={`container ${styles.overlayInner}`}
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 6 }}
@@ -154,34 +211,12 @@ export default function Header() {
               }}
             >
               <nav className={styles.modalNav} aria-label="Mobile navigation">
-                <Link
-                  href="/#works"
-                  className={`fontEn ${styles.modalLink}`}
-                  onClick={handleWorksClick}
-                >
-                  WORKS
-                </Link>
-
-                <Link
-                  href="/about"
-                  className={`fontEn ${styles.modalLink}`}
-                  onClick={handleClose}
-                >
-                  ABOUT
-                </Link>
-
-                <a
-                  href="mailto:kubokawa.info@gmail.com"
-                  className={`fontEn ${styles.modalLink}`}
-                  onClick={handleClose}
-                >
-                  CONTACT
-                </a>
+                {renderNavigationLinks(styles.modalLink)}
               </nav>
             </motion.div>
           </motion.div>
         )}
-      </AnimatePresence>{" "}
+      </AnimatePresence>
     </>
   );
 }

@@ -1,33 +1,12 @@
-.root {
-  margin-top: var(--space-2xl);
-  padding-top: var(--space-lg);
-  border-top: 1px solid var(--color-border);
-}
-
-.inner {
-  max-width: 640px;
-}
-
-.heading {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2xs);
-}
-
-.eyebrow {
-  font-size: var(--font-size-sm);
-  font-weight: bold;
-  color: var(--color-text);
-}
-
 .title {
-  font-size: var(--font-size-h2-pc);
+  font-size: var(--font-size-h2);
   line-height: var(--line-height-tight);
 }
 
 .text {
+  max-width: 640px;
   margin-top: var(--space-sm);
-  font-size: var(--font-size-sm);
+  font-size: var(--font-size-md);
   line-height: 1.8;
   letter-spacing: 0.03em;
 }
@@ -41,7 +20,7 @@
   padding: 0 24px;
   border: 1px solid var(--color-text-subtle);
   border-radius: 8px;
-  font-size: var(--font-size-sm);
+  font-size: var(--font-size-md);
   color: var(--color-text);
   background: rgba(255, 255, 255, 0.25);
   transition:
@@ -52,17 +31,6 @@
 
 .button:hover {
   color: #fff;
+  border-color: transparent;
   background: rgb(24, 24, 12);
-}
-
-@media (max-width: 1023px) {
-  .title {
-    font-size: var(--font-size-h2-tab);
-  }
-}
-
-@media (max-width: 767px) {
-  .title {
-    font-size: var(--font-size-h2-sp);
-  }
 }

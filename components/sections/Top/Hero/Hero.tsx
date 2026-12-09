@@ -7,6 +7,7 @@ const name = ["DAICHI", "KUBOKAWA"];
 const CHAR_START_DELAY = 0.5;
 const CHAR_INTERVAL = 0.05;
 const CHAR_DURATION = 0.05;
+const EYEBROW_REVEAL_DURATION = 0.75;
 
 const totalChars = name.join("").length;
 
@@ -51,6 +52,7 @@ export default function Hero() {
             style={
               {
                 "--eyebrow-delay": `${eyebrowDelay}s`,
+                "--eyebrow-duration": `${EYEBROW_REVEAL_DURATION}s`,
               } as CSSProperties
             }
           >
@@ -59,7 +61,11 @@ export default function Hero() {
         </div>
       </div>
 
-      <HeroBird />
+      <HeroBird
+        initialAppearanceDelay={Math.round(
+          (eyebrowDelay + EYEBROW_REVEAL_DURATION) * 1000,
+        )}
+      />
     </section>
   );
 }

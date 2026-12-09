@@ -9,12 +9,7 @@ export default function Works() {
     <section id="works" className={styles.root}>
       <div className="container">
         <FadeInOnScroll>
-          <div className={styles.heading}>
-            <div className={styles.headingLeft}>
-              <p className={`uppercaseLabel ${styles.eyebrow}`}>Works</p>
-              <h2 className={styles.title}>制作事例</h2>
-            </div>
-          </div>
+          <h2 className={`homeSectionHeading ${styles.heading}`}>制作事例</h2>
         </FadeInOnScroll>
 
         <div className={styles.grid}>
@@ -27,7 +22,7 @@ export default function Works() {
                 <Link
                   href={`/works/${work.slug}`}
                   className={`${styles.item} ${
-                    index % 2 === 0 ? styles.offsetA : styles.offsetB
+                    index % 2 === 0 ? "" : styles.offsetB
                   }`}
                 >
                   <div className={styles.imageWrap}>

@@ -1,98 +1,60 @@
-.root {
-  margin-top: var(--space-2xl);
-}
-
-.inner {
-  padding-top: var(--space-lg);
-  border-top: 1px solid var(--color-border);
-}
-
-.headingArea {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2xs);
-}
-
-.eyebrow {
-  font-size: var(--font-size-sm);
-  font-weight: bold;
-  color: var(--color-text);
-}
-
 .title {
-  font-size: var(--font-size-h2-pc);
+  font-size: var(--font-size-h2);
   line-height: var(--line-height-tight);
 }
 
 .groups {
   margin-top: var(--space-lg);
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-md);
+  gap: var(--space-lg);
 }
 
-.group {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-sm);
-  padding: 24px;
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
-  background: rgba(255, 255, 255);
-}
-
-.groupLabel {
-  margin: 0;
+.groupTitle {
   font-size: var(--font-size-md);
   font-weight: 600;
-  line-height: 1.5;
-  letter-spacing: 0.04em;
-  color: var(--color-text);
+  letter-spacing: 0.02em;
 }
 
 .list {
-  margin: 0;
+  width: 15rem;
+  max-width: 100%;
+  margin: var(--space-sm) 0 0;
   padding: 0;
   list-style: none;
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-sm);
 }
 
 .tag {
-  padding: 6px 14px;
+  aspect-ratio: 11 / 10;
+  padding: 0.75rem 0.5625rem;
+  text-align: start;
   font-size: var(--font-size-sm);
-  line-height: 1;
-  letter-spacing: 0.02em;
-  border: 1px solid var(--color-border);
-  border-radius: 999px;
+  font-weight: 600;
+  line-height: 1.5;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  border-radius: 2px;
   color: var(--color-text);
-  background: rgba(255, 255, 255, 0.65);
+  background: #ffe299;
+  box-shadow: 0 3px 6px rgb(51 51 51 / 10%);
 }
 
-@media (max-width: 1023px) {
-  .title {
-    font-size: var(--font-size-h2-tab);
+.longLabel {
+  font-size: var(--font-size-xs);
+}
+
+@media (768px <= width < 1024px) {
+  .longLabel {
+    padding-inline: 0.125rem;
   }
 }
 
-@media (max-width: 900px) {
-  .groups {
-    grid-template-columns: 1fr;
-  }
-
+@media (width >= 768px) {
   .list {
-    gap: 10px;
-  }
-}
-
-@media (max-width: 767px) {
-  .title {
-    font-size: var(--font-size-h2-sp);
-  }
-
-  .group {
-    padding: 20px;
-    border-radius: 14px;
+    width: min(100%, clamp(26.5rem, 46vw + 0.75rem, 32.5rem));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-md);
   }
 }
