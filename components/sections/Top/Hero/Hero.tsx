@@ -1,70 +1,55 @@
 import type { CSSProperties } from "react";
+import CharacterReveal, {
+  CHARACTER_INTERVAL,
+  CHARACTER_START_DELAY,
+} from "@/components/CharacterReveal";
+import Icon from "@/components/Icon";
 import HeroBird from "./HeroBird";
 import styles from "./Hero.module.css";
 
 const name = ["DAICHI", "KUBOKAWA"];
 
-const CHAR_START_DELAY = 0.5;
-const CHAR_INTERVAL = 0.05;
-const CHAR_DURATION = 0.05;
 const EYEBROW_REVEAL_DURATION = 0.75;
+const BIRD_APPEARANCE_LEAD_MS = 100;
 
 const totalChars = name.join("").length;
 
 const eyebrowDelay =
-  CHAR_START_DELAY + (totalChars - 1) * CHAR_INTERVAL + CHAR_DURATION + 0.4;
+  CHARACTER_START_DELAY + totalChars * CHARACTER_INTERVAL + 0.4;
 
 export default function Hero() {
-  let charIndex = 0;
-
   return (
-    <section className={styles.root}>
+    <section
+      className={styles.root}
+      style={
+        {
+          "--eyebrow-delay": `${eyebrowDelay}s`,
+          "--eyebrow-duration": `${EYEBROW_REVEAL_DURATION}s`,
+        } as CSSProperties
+      }
+    >
       <div className={`container ${styles.inner}`}>
         <div className={styles.copy}>
-          <h1 className={`fontEn ${styles.title}`}>
-            {name.map((line) => (
+          <h1 className={`fontEn ${styles.title}`} aria-label={name.join(" ")}>
+            {name.map((line, index) => (
               <span key={line} className={styles.line}>
-                {line.split("").map((char) => {
-                  const index = charIndex++;
-
-                  return (
-                    <span
-                      key={`${line}-${index}`}
-                      className={styles.char}
-                      style={
-                        {
-                          "--char-delay": `${
-                            CHAR_START_DELAY + index * CHAR_INTERVAL
-                          }s`,
-                        } as CSSProperties
-                      }
-                    >
-                      {char}
-                    </span>
-                  );
-                })}
+                <CharacterReveal text={line} offset={index === 0 ? 0 : name[0].length} />
               </span>
             ))}
           </h1>
 
-          <p
-            className={`uppercaseLabel ${styles.eyebrow}`}
-            style={
-              {
-                "--eyebrow-delay": `${eyebrowDelay}s`,
-                "--eyebrow-duration": `${EYEBROW_REVEAL_DURATION}s`,
-              } as CSSProperties
-            }
-          >
+          <p className={`uppercaseLabel ${styles.eyebrow}`}>
             UI/UX Design | Engineering
           </p>
         </div>
       </div>
 
+      <span aria-hidden="true" className={styles.scrollCue}>
+        <Icon name="arrowDown" className={styles.scrollCueIcon} />
+      </span>
+
       <HeroBird
-        initialAppearanceDelay={Math.round(
-          (eyebrowDelay + EYEBROW_REVEAL_DURATION) * 1000,
-        )}
+        initialAppearanceDelay={Math.round(eyebrowDelay * 1000) - BIRD_APPEARANCE_LEAD_MS}
       />
     </section>
   );

@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import Icon from "@/components/Icon";
 
 import styles from "./HeroBird.module.css";
 
@@ -183,7 +182,6 @@ export default function HeroBird({
   initialAppearanceDelay: number;
 }) {
   const [status, setStatus] = useState<BirdStatus>("hidden");
-  const [hasAppeared, setHasAppeared] = useState(false);
   const [position, setPosition] = useState<BirdPosition>(INITIAL_POSITION);
   const [flight, setFlight] = useState<BirdFlight>(INITIAL_FLIGHT);
 
@@ -197,7 +195,6 @@ export default function HeroBird({
       positionRef.current = initialPosition;
       setPosition(initialPosition);
       setStatus("appearing");
-      setHasAppeared(true);
     }, initialAppearanceDelay);
 
     return () => {
@@ -293,37 +290,25 @@ export default function HeroBird({
   };
 
   return (
-    <>
-      <span
-        aria-hidden="true"
-        className={
-          hasAppeared
-            ? `${styles.scrollCue} ${styles.scrollCueVisible}`
-            : styles.scrollCue
-        }
-      >
-        <Icon name="arrowDown" className={styles.scrollCueIcon} />
+    <button
+      type="button"
+      className={`${styles.iconButton} ${STATUS_CLASS_NAMES[status]}`}
+      style={birdStyle}
+      onClick={handleIconClick}
+      aria-label="鳥のアイコンを飛ばす"
+      tabIndex={status === "idle" ? 0 : -1}
+    >
+      <span className={styles.iconFrame}>
+        <Image
+          src="/icon.png"
+          alt=""
+          width={120}
+          height={120}
+          className={styles.icon}
+          priority
+          draggable={false}
+        />
       </span>
-      <button
-        type="button"
-        className={`${styles.iconButton} ${STATUS_CLASS_NAMES[status]}`}
-        style={birdStyle}
-        onClick={handleIconClick}
-        aria-label="鳥のアイコンを飛ばす"
-        tabIndex={status === "idle" ? 0 : -1}
-      >
-        <span className={styles.iconFrame}>
-          <Image
-            src="/icon.png"
-            alt=""
-            width={120}
-            height={120}
-            className={styles.icon}
-            priority
-            draggable={false}
-          />
-        </span>
-      </button>
-    </>
+    </button>
   );
 }

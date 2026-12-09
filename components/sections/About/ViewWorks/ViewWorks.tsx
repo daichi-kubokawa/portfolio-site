@@ -7,7 +7,7 @@ export default function ViewWorks() {
       <h2 className={styles.title}>制作事例</h2>
 
       <p className={styles.text}>
-        請求書発行の進行管理や展示会案件の支援など、業務の課題に取り組んだ制作事例をまとめています。課題をどう捉え、ユーザーテストで得た気づきを設計にどう反映したかを紹介します。
+        使う人がどこで困るのかを考え、どうすれば使いやすくなるかを試しました。どんな工夫をしたか、実際に使ってもらって何を見直したかを紹介します。
       </p>
 
       <Link href="/#works" className={styles.button}>

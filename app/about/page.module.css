@@ -1,4 +1,7 @@
 .root {
+  --about-section-gap: clamp(4rem, 8vw, 7rem);
+  --about-heading-gap: var(--space-md);
+
   padding-bottom: var(--space-lg);
 }
 
@@ -10,22 +13,25 @@
 }
 
 .profile {
-  padding-block-start: clamp(8.5rem, 16vw, 11.5rem);
+  padding-block-start: 5.5rem;
 }
 
 .details {
   display: grid;
-  gap: clamp(3.5rem, 8vw, 7.5rem);
-  margin-block-start: clamp(3.5rem, 6vw, 5rem);
+  gap: var(--about-section-gap);
+  margin-block-start: var(--about-section-gap);
 }
 
 .details > * {
   min-inline-size: 0;
-  padding-block-start: clamp(1.5rem, 4vw, 2.5rem);
-  border-block-start: 1px solid var(--color-border);
+  scroll-margin-block-start: var(--space-xl);
 }
 
 @media (width >= 768px) {
+  .profile {
+    padding-block-start: max(5.5rem, calc(50svh - 10rem));
+  }
+
   .details {
     padding-inline: clamp(1.75rem, 9vw, 9rem);
   }

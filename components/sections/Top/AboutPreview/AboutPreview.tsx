@@ -13,8 +13,10 @@ export default function AboutPreview() {
             <div className={styles.content}>
               <div className={styles.textGroup}>
                 <p className={styles.text}>
-                  約7年、ソフトウェア・業務システムの開発に携わり、要件・仕様の整理から設計、品質検証、改修まで経験してきました。
-                  現在はUI/UXや生成AIを活用したプロトタイピングにも領域を広げ、課題を整理し、仮説を形にして検証しながら、プロダクトを前に進めることに取り組んでいます。
+                  業務システムやソフトウェアの開発に約7年携わり、要件定義から設計、品質検証、改修まで経験してきました。
+                </p>
+                <p className={styles.text}>
+                  現在はUI/UX設計に取り組んでいます。使う人がどこで迷うのかを調べ、生成AIも活用しながら試作品をつくり、ユーザーテストで得た気づきを画面や操作の流れの改善につなげています。
                 </p>
               </div>
 

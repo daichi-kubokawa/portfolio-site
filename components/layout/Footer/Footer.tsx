@@ -1,3 +1,4 @@
+import Link from "next/link";
 import styles from "./Footer.module.css";
 
 export default function Footer() {
@@ -5,6 +6,9 @@ export default function Footer() {
     <footer className={styles.root}>
       <div className={`container ${styles.inner}`}>
         <nav className={styles.nav} aria-label="Footer navigation">
+          <Link href="/about" className={`fontEn ${styles.link}`}>
+            ABOUT
+          </Link>
           <a
             href="mailto:kubokawa.info@gmail.com"
             className={`fontEn ${styles.link}`}

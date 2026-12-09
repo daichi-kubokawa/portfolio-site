@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import styles from "./page.module.css";
-import AboutHero from "@/components/sections/About/AboutHero/AboutHero";
+import AboutHero, {
+  aboutIntroDelay,
+} from "@/components/sections/About/AboutHero/AboutHero";
+import introStyles from "@/components/sections/About/AboutHero/AboutHero.module.css";
 import Strength from "@/components/sections/About/Strength/Strength";
 import Skills from "@/components/sections/About/Skills/Skills";
 import ViewWorks from "@/components/sections/About/ViewWorks/ViewWorks";
@@ -14,25 +18,30 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <main className={styles.root}>
+    <main
+      className={styles.root}
+      style={{ "--intro-delay": `${aboutIntroDelay}s` } as CSSProperties}
+    >
       <div className={styles.profile}>
-        <FadeInOnScroll>
-          <AboutHero />
-        </FadeInOnScroll>
+        <AboutHero />
       </div>
 
       <div className={styles.details}>
-        <FadeInOnScroll>
+        <div id="strength" className={introStyles.intro}>
           <Strength />
-        </FadeInOnScroll>
+        </div>
 
-        <FadeInOnScroll>
-          <Skills />
-        </FadeInOnScroll>
+        <div id="skills">
+          <FadeInOnScroll>
+            <Skills />
+          </FadeInOnScroll>
+        </div>
 
-        <FadeInOnScroll>
-          <ViewWorks />
-        </FadeInOnScroll>
+        <div id="about-works">
+          <FadeInOnScroll>
+            <ViewWorks />
+          </FadeInOnScroll>
+        </div>
       </div>
     </main>
   );

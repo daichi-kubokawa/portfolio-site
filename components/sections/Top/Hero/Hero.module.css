@@ -62,25 +62,6 @@
 }
 
 /* =========================
-   Character
-========================= */
-
-.char {
-  display: inline-block;
-
-  color: inherit;
-
-  opacity: 0;
-
-  transform: translate3d(0, 0.55em, 0);
-
-  animation: charReveal 0.72s cubic-bezier(0.16, 1, 0.3, 1) var(--char-delay)
-    both;
-
-  will-change: transform, opacity;
-}
-
-/* =========================
    Eyebrow
 ========================= */
 
@@ -98,21 +79,41 @@
     var(--eyebrow-delay) both;
 }
 
-/* =========================
-   Character Reveal
-========================= */
+.scrollCue {
+  --scroll-cue-start: calc(var(--eyebrow-delay) + 0.5s);
+  --scroll-cue-fade-duration: 1.6s;
 
-@keyframes charReveal {
+  position: absolute;
+  inset: auto 0 calc(var(--hero-bottom-space) - 2rem - 44px);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-inline: auto;
+  color: var(--color-scroll-cue);
+  pointer-events: none;
+  animation: scrollCueFade var(--scroll-cue-fade-duration) ease-in-out
+    var(--scroll-cue-start) both;
+}
+
+.scrollCueIcon {
+  animation: scrollNudge 1.6s ease-in-out
+    calc(var(--scroll-cue-start) + var(--scroll-cue-fade-duration)) infinite;
+}
+
+@keyframes scrollCueFade {
   from {
     opacity: 0;
-
-    transform: translate3d(0, 0.55em, 0);
   }
 
   to {
     opacity: 1;
+  }
+}
 
-    transform: translate3d(0, 0, 0);
+@keyframes scrollNudge {
+  50% {
+    transform: translateY(5px);
   }
 }
 
@@ -167,8 +168,9 @@
 ========================= */
 
 @media (prefers-reduced-motion: reduce) {
-  .char,
-  .eyebrow {
+  .eyebrow,
+  .scrollCue,
+  .scrollCueIcon {
     opacity: 1;
 
     transform: none;

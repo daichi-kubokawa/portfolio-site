@@ -4,7 +4,7 @@
 }
 
 .groups {
-  margin-top: var(--space-lg);
+  margin-top: var(--about-heading-gap);
   display: grid;
   gap: var(--space-lg);
 }
@@ -45,16 +45,16 @@
   font-size: var(--font-size-xs);
 }
 
-@media (768px <= width < 1024px) {
-  .longLabel {
-    padding-inline: 0.125rem;
-  }
-}
-
 @media (width >= 768px) {
   .list {
     width: min(100%, clamp(26.5rem, 46vw + 0.75rem, 32.5rem));
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: var(--space-md);
+  }
+}
+
+@media (768px <= width < 1024px) {
+  .longLabel {
+    padding-inline: 0.125rem;
   }
 }

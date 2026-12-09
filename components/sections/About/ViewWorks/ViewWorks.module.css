@@ -5,7 +5,7 @@
 
 .text {
   max-width: 640px;
-  margin-top: var(--space-sm);
+  margin-top: var(--about-heading-gap);
   font-size: var(--font-size-md);
   line-height: 1.8;
   letter-spacing: 0.03em;
