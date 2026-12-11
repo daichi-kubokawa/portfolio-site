@@ -5,7 +5,7 @@ export const takuroMatsui: Work = {
   title: "イラストレーターWebサイト",
   titleFont: "sans",
   category: "Web Design",
-  description: "作品の見せ方や問い合わせの流れを整え、公開後も改善を続けているクライアントワーク",
+  description: "作品・実績・問い合わせ導線を整理したクライアントワーク",
   thumbnail: "/images/works/takuro-matsui/thumbnail.webp",
   cardAward: "Client Work",
   summary: {
@@ -24,13 +24,13 @@ export const takuroMatsui: Work = {
     },
 
     type: {
-      text: "クライアントワーク / 公開済み・対応継続中",
+      text: "クライアントワーク / 公開・運用中",
       font: "sans",
     },
 
     time: {
-      text: "2026年3月〜現在",
-      font: "sans",
+      text: "2026/03 - 07",
+      font: "en",
     },
 
     tools: [
