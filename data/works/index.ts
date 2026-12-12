@@ -10,12 +10,12 @@ import { tomatoFesta } from "./tomato-festa";
 
 export const works = [
   resonote,
-  taskDelivery,
   adCompass,
   takuroMatsui,
   hiketane,
   specDrivenPrototyping,
   kaguConcierge,
   naterra,
+  taskDelivery,
   tomatoFesta,
 ];
