@@ -5,7 +5,7 @@ export const resonote: Work = {
   title: "RESONOTE",
   titleFont: "en",
   category: "UI / UX Design",
-  description: "評価ではなく、心の動きをやさしく残し分かち合う体験",
+  description: "心が動いた瞬間を、残して分かち合う。",
   thumbnail: "/images/works/resonote/thumbnail.webp",
   cardAward: "第3回 Prototyping Contest 2025 最優秀賞",
   summary: {

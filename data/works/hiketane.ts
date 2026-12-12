@@ -5,7 +5,7 @@ export const hiketane: Work = {
   title: "ヒケタネ",
   titleFont: "sans",
   category: "Service Design",
-  description: "楽器再開の不安を、小さな達成と進捗実感に変えるアプリ",
+  description: "もう一度、楽器に触れる喜びを。",
   thumbnail: "/images/works/hiketane/thumbnail.webp",
   cardAward: "クリエイターズオーディション vol.72 ノミネート",
   summary: {

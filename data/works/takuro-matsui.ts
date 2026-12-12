@@ -5,7 +5,7 @@ export const takuroMatsui: Work = {
   title: "イラストレーターWebサイト",
   titleFont: "sans",
   category: "Web Design",
-  description: "作品・実績・問い合わせ導線を整理したクライアントワーク",
+  description: "作品との出会いを、依頼のきっかけに。",
   thumbnail: "/images/works/takuro-matsui/thumbnail.webp",
   cardAward: "Client Work",
   summary: {

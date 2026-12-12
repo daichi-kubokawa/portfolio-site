@@ -5,7 +5,7 @@ export const tomatoFesta: Work = {
   title: "TOMATO FESTA",
   titleFont: "en",
   category: "Graphic Design",
-  description: "楽しさが一目で伝わり、イベント参加につながる告知ポスター",
+  description: "真っ赤な笑顔がやってくる！",
   thumbnail: "/images/works/tomato-festa/thumbnail.webp",
 
   summary: {

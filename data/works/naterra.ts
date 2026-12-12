@@ -5,7 +5,7 @@ export const naterra: Work = {
   title: "Naterra",
   titleFont: "en",
   category: "Web Design",
-  description: "ブランドの世界観と購入導線を両立したECサイト",
+  description: "自然と、くらす。",
   thumbnail: "/images/works/naterra/thumbnail.webp",
   summary: {
     challenge:
