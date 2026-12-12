@@ -37,6 +37,19 @@ export default function AboutPage() {
           </FadeInOnScroll>
         </div>
 
+        <div id="qualifications">
+          <FadeInOnScroll>
+            <section>
+              <h2 className={styles.qualificationTitle}>保有資格</h2>
+              <ul className={styles.qualificationList}>
+                <li>応用情報技術者試験</li>
+                <li>基本情報技術者試験</li>
+                <li>色彩検定 3級</li>
+              </ul>
+            </section>
+          </FadeInOnScroll>
+        </div>
+
         <div id="about-works">
           <FadeInOnScroll>
             <ViewWorks />

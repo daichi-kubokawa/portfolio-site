@@ -27,6 +27,18 @@
   scroll-margin-block-start: var(--space-xl);
 }
 
+.qualificationTitle {
+  font-size: var(--font-size-h2);
+  line-height: var(--line-height-tight);
+}
+
+.qualificationList {
+  display: grid;
+  gap: var(--space-xs);
+  margin: var(--about-heading-gap) 0 0;
+  padding-inline-start: 1.25em;
+}
+
 @media (width >= 768px) {
   .profile {
     padding-block-start: max(5.5rem, calc(50svh - 10rem));
