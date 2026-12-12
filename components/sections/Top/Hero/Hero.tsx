@@ -3,7 +3,7 @@ import CharacterReveal, {
   CHARACTER_INTERVAL,
   CHARACTER_START_DELAY,
 } from "@/components/CharacterReveal";
-import Icon from "@/components/Icon";
+import ScrollCue from "@/components/ScrollCue";
 import HeroBird from "./HeroBird";
 import styles from "./Hero.module.css";
 
@@ -44,9 +44,7 @@ export default function Hero() {
         </div>
       </div>
 
-      <span aria-hidden="true" className={styles.scrollCue}>
-        <Icon name="arrowDown" className={styles.scrollCueIcon} />
-      </span>
+      <ScrollCue href="#works" label="制作事例へ進む" className={styles.scrollCue} />
 
       <HeroBird
         initialAppearanceDelay={Math.round(eyebrowDelay * 1000) - BIRD_APPEARANCE_LEAD_MS}

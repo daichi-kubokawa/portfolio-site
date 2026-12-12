@@ -1,0 +1,46 @@
+.cue {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-inline: auto;
+  color: var(--color-scroll-cue);
+}
+
+.cue:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+  border-radius: 50%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :global(html):has(.cue) {
+    scroll-behavior: smooth;
+  }
+
+  .cue {
+    --scroll-cue-fade-duration: 1.6s;
+
+    animation: fade var(--scroll-cue-fade-duration) ease-in-out
+      var(--scroll-cue-start, 0s) both;
+  }
+
+  .icon {
+    animation: nudge 1.6s ease-in-out
+      calc(var(--scroll-cue-start, 0s) + var(--scroll-cue-fade-duration)) infinite;
+  }
+
+  .cue:focus-visible,
+  .cue:focus-visible .icon {
+    animation: none;
+  }
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes nudge {
+  50% { transform: translateY(5px); }
+}

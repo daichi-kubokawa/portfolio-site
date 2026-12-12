@@ -22,7 +22,6 @@
 
 .line {
   display: block;
-  overflow: clip;
 }
 
 .text {
@@ -55,23 +54,5 @@
   .lead {
     font-size: clamp(1.8125rem, 3.5vw + 0.125rem, 2.5625rem);
     margin-top: -0.18em;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .intro {
-    animation: reveal-content 550ms ease-out var(--intro-delay, 0s) both;
-  }
-}
-
-@keyframes reveal-content {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
   }
 }

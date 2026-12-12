@@ -6,7 +6,7 @@ import FadeInOnScroll from "@/components/FadeInOnScroll";
 
 export default function Works() {
   return (
-    <section id="works" className={styles.root}>
+    <section id="works" className={styles.root} tabIndex={-1}>
       <div className="container">
         <FadeInOnScroll>
           <h2 className={`homeSectionHeading ${styles.heading}`}>制作事例</h2>

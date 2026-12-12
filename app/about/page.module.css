@@ -1,30 +1,46 @@
 .root {
   --about-section-gap: clamp(4rem, 8vw, 7rem);
   --about-heading-gap: var(--space-md);
-
-  padding-bottom: var(--space-lg);
 }
 
-.profile,
-.details {
+.profileContent,
+.detailsContent {
   max-inline-size: 80rem;
   margin-inline: auto;
   padding-inline: clamp(1.25rem, 6vw, 6rem);
 }
 
 .profile {
-  padding-block-start: 5.5rem;
+  --profile-top-space: 5.5rem;
+  --profile-content-offset: calc(var(--space-md) + var(--space-2xs));
+
+  padding-block-start: calc(var(--profile-top-space) - var(--profile-content-offset));
+  padding-block-end: calc(
+    var(--about-section-gap) / 2 + var(--space-lg) + var(--profile-content-offset)
+  );
 }
 
 .details {
-  display: grid;
-  gap: var(--about-section-gap);
-  margin-block-start: var(--about-section-gap);
+  padding-block: calc(var(--about-section-gap) / 2) var(--space-lg);
 }
 
-.details > * {
+.detailsContent {
+  display: grid;
+  gap: var(--about-section-gap);
+}
+
+.detailsContent > * {
+  position: relative;
   min-inline-size: 0;
   scroll-margin-block-start: var(--space-xl);
+}
+
+.detailsContent > *::before {
+  content: "";
+  position: absolute;
+  inset-block-start: calc(var(--about-section-gap) / -2);
+  inset-inline: 0;
+  border-block-start: 1px solid var(--color-border);
 }
 
 .qualificationTitle {
@@ -41,10 +57,16 @@
 
 @media (width >= 768px) {
   .profile {
-    padding-block-start: max(5.5rem, calc(50svh - 10rem));
+    --profile-top-space: max(5.5rem, calc(50svh - 10rem));
   }
 
-  .details {
+  .detailsContent {
     padding-inline: clamp(1.75rem, 9vw, 9rem);
+  }
+}
+
+@media (width >= 1024px) {
+  .profile {
+    --profile-content-offset: var(--space-lg);
   }
 }
