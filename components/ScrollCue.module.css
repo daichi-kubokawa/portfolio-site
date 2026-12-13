@@ -8,16 +8,13 @@
 }
 
 .cue:focus-visible {
+  animation: none;
   outline: 2px solid currentColor;
   outline-offset: 2px;
   border-radius: 50%;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  :global(html):has(.cue) {
-    scroll-behavior: smooth;
-  }
-
   .cue {
     --scroll-cue-fade-duration: 1.6s;
 
@@ -28,11 +25,6 @@
   .icon {
     animation: nudge 1.6s ease-in-out
       calc(var(--scroll-cue-start, 0s) + var(--scroll-cue-fade-duration)) infinite;
-  }
-
-  .cue:focus-visible,
-  .cue:focus-visible .icon {
-    animation: none;
   }
 }
 

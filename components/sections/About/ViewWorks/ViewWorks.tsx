@@ -1,4 +1,3 @@
-import Link from "next/link";
 import styles from "./ViewWorks.module.css";
 
 export default function ViewWorks() {
@@ -10,9 +9,10 @@ export default function ViewWorks() {
         使う人がどこで困るのかを考え、どうすれば使いやすくなるかを試しました。どんな工夫をしたか、実際に使ってもらって何を見直したかを紹介します。
       </p>
 
-      <Link href="/#works" className={styles.button}>
+      {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- Let the browser resolve the fragment after loading the home page. */}
+      <a href="/#works" className={styles.button}>
         制作事例を見る
-      </Link>
+      </a>
     </section>
   );
 }
