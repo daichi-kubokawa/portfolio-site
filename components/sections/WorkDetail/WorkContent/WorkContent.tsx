@@ -92,7 +92,7 @@ export default function WorkContent({ content }: Props) {
                       <Link
                         key={link.href}
                         href={link.href}
-                        className={`fontEn ${styles.button}`}
+                        className={`fontEn ${link.appearance === "text" ? styles.textLink : styles.button}`}
                         target="_blank"
                         rel="noreferrer"
                       >

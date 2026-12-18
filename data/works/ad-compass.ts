@@ -1,5 +1,8 @@
 import type { Work } from "@/types/work";
 
+const prototypeUrl = "https://next-facet-80465802.figma.site/";
+const repositoryUrl = "https://github.com/daichi-kubokawa/AD-Compass";
+
 export const adCompass: Work = {
   slug: "ad-compass",
   title: "AD-Compass",
@@ -43,8 +46,12 @@ export const adCompass: Work = {
 
     links: [
       {
+        label: "プロトタイプを見る",
+        href: prototypeUrl,
+      },
+      {
         label: "GitHubリポジトリを見る",
-        href: "https://github.com/daichi-kubokawa/AD-Compass",
+        href: repositoryUrl,
       },
     ],
   },
@@ -175,8 +182,8 @@ export const adCompass: Work = {
       body: "リサーチ、仕様設計、レビュー、ユーザーテストを通じて改善を重ねた最終プロトタイプです。\n\n判断と相談の流れを分かりやすく伝える情報設計へブラッシュアップし、MVPとして必要な体験を形にしました。",
       links: [
         {
-          label: "Version3.2 プロトタイプを見る",
-          href: "https://next-facet-80465802.figma.site/",
+          label: "プロトタイプを見る",
+          href: prototypeUrl,
         },
       ],
     },
@@ -186,6 +193,13 @@ export const adCompass: Work = {
       title: "振り返り",
       titleFont: "sans",
       body: "本プロジェクトでは、NotebookLM、Gemini、Claude、Figma Makeを工程ごとに使い分け、UXリサーチから要件定義、仕様設計、プロトタイプ制作、ユーザーテスト、改善まで、一連のプロダクト開発プロセスを構築しました。\n\n特に、生成AIの出力をそのまま採用するのではなく、レビューやユーザーテストで得られたフィードバックをもとに、MVPの範囲や既存仕様との整合性を踏まえながら設計判断を繰り返したことが、本プロジェクトで最も大きな学びでした。\n\n生成AIを開発プロセスの加速に活用しつつ、最終的な意思決定と品質の担保は自ら行うことで、仮説検証を繰り返しながらプロダクトをブラッシュアップするプロセスを実践しました。",
+      links: [
+        {
+          label: "GitHubリポジトリを見る",
+          href: repositoryUrl,
+          appearance: "text",
+        },
+      ],
     },
   ],
 };

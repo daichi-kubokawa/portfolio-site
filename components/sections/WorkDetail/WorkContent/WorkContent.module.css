@@ -75,6 +75,12 @@
   margin-top: var(--space-lg);
 }
 
+.textLink {
+  font-size: var(--font-size-sm);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 .button {
   display: inline-flex;
   align-items: center;

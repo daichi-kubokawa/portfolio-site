@@ -22,7 +22,7 @@ export type WorkContentText = {
   title: string;
   titleFont?: WorkTitleFont;
   body: string;
-  links?: WorkLink[];
+  links?: (WorkLink & { appearance?: "text" })[];
 };
 
 export type WorkContentImage = {
